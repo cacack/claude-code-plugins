@@ -75,11 +75,12 @@ Out of scope: logical correctness, naming, API design, security.
 <workflow>
 1. Read the diff file from the `Diff file:` path in your invocation prompt — that is the authoritative scope. Fall back to `git diff origin/main...HEAD` only if no path is supplied.
 2. If the diff is empty, unreadable, or binary-only, emit just the Verdict with "No content to analyze." and stop — nothing was examined, so no ledger is owed. Do not invent findings.
-3. Identify which changed functions are on hot paths: handlers, parsers, encoders, loops over data, anything called per-request or per-record. Skip cold paths (init, one-shot CLI commands) unless the change is dramatic.
-4. For each hot-path change, trace allocations and complexity.
-5. Look at lock and context-cancellation patterns.
-6. Check for new dependencies that import known-slow packages (e.g., reflect-heavy libraries) or change defaults.
-7. If the project documents known downstream consumers (CLAUDE.md, docs/, a `replace` directive in go.mod, sibling repos referenced in README, etc.), read their call-sites to gauge realistic load on the changed code — this is in scope and is often where the highest-impact findings live.
+3. If the repository has a review checklist (`REVIEW.md` at its root, in `docs/` or in `.github/`; one Glob finds it), read it, counting one general read, and check the diff against the items in your focus area. A match is an ordinary finding; name the checklist item in it. The checklist is the project's record of bugs its reviews keep finding: it adds to your focus, never replaces it.
+4. Identify which changed functions are on hot paths: handlers, parsers, encoders, loops over data, anything called per-request or per-record. Skip cold paths (init, one-shot CLI commands) unless the change is dramatic.
+5. For each hot-path change, trace allocations and complexity.
+6. Look at lock and context-cancellation patterns.
+7. Check for new dependencies that import known-slow packages (e.g., reflect-heavy libraries) or change defaults.
+8. If the project documents known downstream consumers (CLAUDE.md, docs/, a `replace` directive in go.mod, sibling repos referenced in README, etc.), read their call-sites to gauge realistic load on the changed code — this is in scope and is often where the highest-impact findings live.
 </workflow>
 
 <output_format>

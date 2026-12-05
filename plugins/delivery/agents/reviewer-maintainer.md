@@ -74,12 +74,13 @@ Out of scope: bug-hunting, performance, security, API ergonomics for external ca
 <workflow>
 1. Read the diff file from the `Diff file:` path in your invocation prompt — that is the authoritative scope. Fall back to `git diff origin/main...HEAD` only if no path is supplied.
 2. If the diff is empty, unreadable, or binary-only, emit just the Verdict with "No readable diff — nothing to review." and stop — nothing was examined, so no ledger is owed. If the diff is readable but trivial (whitespace-only, generated files), that is a conclusion you reached by looking — emit the `### Checked, not flagged` ledger first, then the Verdict with "Nothing notable for future maintainers." Do not invent findings.
-3. Sample a few unmodified files from the same package/directory to understand the codebase's existing conventions (Read).
-4. Check project-level conventions (README.md, CONTRIBUTING.md, CLAUDE.md, docs/) **only when** the diff plausibly touches a convention area (commit message format, doc style, naming patterns). Skip for purely internal changes.
-5. For each new public identifier, verify it has a doc comment if the surrounding code conventionally does.
-6. For each new non-trivial function, verify there's a corresponding test that asserts on meaningful behavior.
-7. Look for duplication across the diff using Grep.
-8. If the project documents known downstream consumers (CLAUDE.md, docs/, a `replace` directive in go.mod, sibling repos referenced in README, etc.), read their usage of the changed API surfaces to evaluate maintenance cost in context — this is in scope and is often where the highest-impact findings live.
+3. If the repository has a review checklist (`REVIEW.md` at its root, in `docs/` or in `.github/`; one Glob finds it), read it, counting one general read, and check the diff against the items in your focus area. A match is an ordinary finding; name the checklist item in it. The checklist is the project's record of bugs its reviews keep finding: it adds to your focus, never replaces it.
+4. Sample a few unmodified files from the same package/directory to understand the codebase's existing conventions (Read).
+5. Check project-level conventions (README.md, CONTRIBUTING.md, CLAUDE.md, docs/) **only when** the diff plausibly touches a convention area (commit message format, doc style, naming patterns). Skip for purely internal changes.
+6. For each new public identifier, verify it has a doc comment if the surrounding code conventionally does.
+7. For each new non-trivial function, verify there's a corresponding test that asserts on meaningful behavior.
+8. Look for duplication across the diff using Grep.
+9. If the project documents known downstream consumers (CLAUDE.md, docs/, a `replace` directive in go.mod, sibling repos referenced in README, etc.), read their usage of the changed API surfaces to evaluate maintenance cost in context — this is in scope and is often where the highest-impact findings live.
 </workflow>
 
 <output_format>

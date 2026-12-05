@@ -93,12 +93,13 @@ Out of scope: code quality, naming, performance, API ergonomics, internal bug-hu
 <workflow>
 1. Read the diff file from the `Diff file:` path in your invocation prompt — that is the authoritative scope. Fall back to `git diff origin/main...HEAD` only if no path is supplied.
 2. If the diff is empty, unreadable, or binary-only, emit just the Verdict with "No readable diff — nothing to review." and stop — nothing was examined, so no ledger is owed. If the diff is readable but carries no security surface (docs-only, config-only), that is a conclusion you reached by looking — emit the `### Checked, not flagged` ledger first, then the Verdict with "No security-relevant changes." Do not invent findings.
-3. Identify trust boundaries in the diff: every new place where untrusted input enters the system.
-4. For each boundary, trace where the input flows and where it influences a sensitive sink (DB query, command exec, file path, auth decision, output to user).
-5. Check for hardcoded secrets across the entire diff (regex-friendly patterns: long base64, hex blobs, JWT shape, key/secret/token-named constants).
-6. Check that new endpoints/handlers have appropriate auth/authz.
-7. Use Grep to check whether new patterns are inconsistent with existing security controls in the codebase.
-8. If the project documents known downstream consumers (CLAUDE.md, docs/, a `replace` directive in go.mod, sibling repos referenced in README, etc.), inspect how they pass data into the changed surfaces — this is in scope and is often where the highest-impact findings live; untrusted input from a documented consumer is often the most concrete threat model.
+3. If the repository has a review checklist (`REVIEW.md` at its root, in `docs/` or in `.github/`; one Glob finds it), read it, counting one general read, and check the diff against the items in your focus area. A match is an ordinary finding; name the checklist item in it. The checklist is the project's record of bugs its reviews keep finding: it adds to your focus, never replaces it.
+4. Identify trust boundaries in the diff: every new place where untrusted input enters the system.
+5. For each boundary, trace where the input flows and where it influences a sensitive sink (DB query, command exec, file path, auth decision, output to user).
+6. Check for hardcoded secrets across the entire diff (regex-friendly patterns: long base64, hex blobs, JWT shape, key/secret/token-named constants).
+7. Check that new endpoints/handlers have appropriate auth/authz.
+8. Use Grep to check whether new patterns are inconsistent with existing security controls in the codebase.
+9. If the project documents known downstream consumers (CLAUDE.md, docs/, a `replace` directive in go.mod, sibling repos referenced in README, etc.), inspect how they pass data into the changed surfaces — this is in scope and is often where the highest-impact findings live; untrusted input from a documented consumer is often the most concrete threat model.
 </workflow>
 
 <output_format>

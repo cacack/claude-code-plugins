@@ -71,12 +71,13 @@ Out of scope: naming, formatting, documentation, performance optimization, API d
 <workflow>
 1. Read the diff file from the `Diff file:` path in your invocation prompt — that is the authoritative scope. Fall back to `git diff origin/main...HEAD` only if no path is supplied, and explicitly note the fallback in your output (scope may differ from caller's intent).
 2. If the diff is empty, unreadable, or contains only binary files, emit just the Verdict section with "No readable diff — nothing to review." and stop — nothing was examined, so no ledger is owed. Do not invent findings.
-3. For each non-trivial change, ask: "what input makes this fail?" Try to construct that input mentally.
-4. For each new function: trace error paths and edge cases.
-5. For each removed/modified line: ask "what relied on the previous behavior?" Search the codebase with Grep if you need to find callers.
-6. Read source files (not just the diff) when the diff lacks surrounding context. Use Read with line ranges.
-7. If the project documents known downstream consumers (CLAUDE.md, docs/, a `replace` directive in go.mod, sibling repos referenced in README, etc.), read their usage of the changed API surfaces — this is in scope and is often where the highest-impact findings live.
-8. Write findings in the output format below.
+3. If the repository has a review checklist (`REVIEW.md` at its root, in `docs/` or in `.github/`; one Glob finds it), read it, counting one general read, and check the diff against the items in your focus area. A match is an ordinary finding; name the checklist item in it. The checklist is the project's record of bugs its reviews keep finding: it adds to your focus, never replaces it.
+4. For each non-trivial change, ask: "what input makes this fail?" Try to construct that input mentally.
+5. For each new function: trace error paths and edge cases.
+6. For each removed/modified line: ask "what relied on the previous behavior?" Search the codebase with Grep if you need to find callers.
+7. Read source files (not just the diff) when the diff lacks surrounding context. Use Read with line ranges.
+8. If the project documents known downstream consumers (CLAUDE.md, docs/, a `replace` directive in go.mod, sibling repos referenced in README, etc.), read their usage of the changed API surfaces — this is in scope and is often where the highest-impact findings live.
+9. Write findings in the output format below.
 </workflow>
 
 <output_format>

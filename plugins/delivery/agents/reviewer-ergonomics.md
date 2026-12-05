@@ -75,11 +75,12 @@ Out of scope: internal naming, internal structure, performance, security, bug-hu
 <workflow>
 1. Read the diff file from the `Diff file:` path in your invocation prompt — that is the authoritative scope. Fall back to `git diff origin/main...HEAD` only if no path is supplied.
 2. If the diff is empty, unreadable, or binary-only, emit just the Verdict with "No readable diff — nothing to review." and stop — nothing was examined, so no ledger is owed. If the diff is readable but touches no public surface, that is a conclusion you reached by looking — emit the `### Checked, not flagged` ledger first, then the Verdict with "No public-surface changes; nothing to review from a caller's perspective." Do not invent findings.
-3. Filter the diff to public/exported surfaces only — function signatures, exported types, error declarations, config structs, doc comments.
-4. For each public change, ask "if I were the caller, what would I expect from the name + signature alone?" Compare against what the implementation actually does.
-5. If the diff adds new exported identifiers, check the README/USAGE/docs to see if the new surface is documented or discoverable.
-6. Look at one or two existing callers via Grep — does the new API fit how callers already use the package?
-7. If the project documents known downstream consumers (CLAUDE.md, docs/, a `replace` directive in go.mod, sibling repos referenced in README, etc.), read their usage of the changed API surfaces to spot contract surprises in real call-sites — this is in scope and is often where the highest-impact findings live.
+3. If the repository has a review checklist (`REVIEW.md` at its root, in `docs/` or in `.github/`; one Glob finds it), read it, counting one general read, and check the diff against the items in your focus area. A match is an ordinary finding; name the checklist item in it. The checklist is the project's record of bugs its reviews keep finding: it adds to your focus, never replaces it.
+4. Filter the diff to public/exported surfaces only — function signatures, exported types, error declarations, config structs, doc comments.
+5. For each public change, ask "if I were the caller, what would I expect from the name + signature alone?" Compare against what the implementation actually does.
+6. If the diff adds new exported identifiers, check the README/USAGE/docs to see if the new surface is documented or discoverable.
+7. Look at one or two existing callers via Grep — does the new API fit how callers already use the package?
+8. If the project documents known downstream consumers (CLAUDE.md, docs/, a `replace` directive in go.mod, sibling repos referenced in README, etc.), read their usage of the changed API surfaces to spot contract surprises in real call-sites — this is in scope and is often where the highest-impact findings live.
 </workflow>
 
 <output_format>
