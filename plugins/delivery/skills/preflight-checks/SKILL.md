@@ -13,7 +13,7 @@ Run preflight checks for the current project:
 
 ```bash
 # Detect available targets
-make -qp 2>/dev/null | awk -F: '/^[a-z][a-z0-9_-]*:/ && !/^\./ {print $1}' | grep -E '^(lint|test|check|security|audit|verify|validate)' | sort -u
+make -qp 2>/dev/null | awk -F: '/^[a-z][a-z0-9_-]*:/ && !/^\./ {print $1}' | grep -E '^(lint|test|check|security|audit|verify|validate)|e2e' | sort -u
 
 # Run each target and collect results
 make lint && make test && make security
@@ -49,6 +49,7 @@ make -qp 2>/dev/null | awk -F: '/^[a-z][a-z0-9_-]*:/ && !/^\./ {print $1}' | sor
 | Testing | `test`, `tests`, `test-unit`, `test-integration` |
 | Security | `security`, `audit`, `security-check`, `vulnerability-check` |
 | Validation | `validate`, `typecheck`, `type-check` |
+| E2E | `test-e2e`, `e2e`; else a `test:e2e` npm script |
 
 If no Makefile exists, report "No Makefile found - preflight checks not configured".
 </step>
@@ -72,6 +73,14 @@ echo "Exit code: $?"
 2. Type checking (if available)
 3. Testing (may be slower)
 4. Security (often external checks)
+5. E2E (slowest; depends on the build)
+
+**E2E runs only when the change touches the frontend.** E2E suites are slow and need a browser,
+so run the e2e target only when the diff changes frontend code: whatever the project's CLAUDE.md
+or AGENTS.md names as frontend, or failing that files under `web/`, `frontend/`, `app/`,
+`src/routes/` or `src/components/`, or `.svelte`, `.vue`, `.tsx` or `.jsx` files. Otherwise report
+`- e2e : skipped (no frontend change)`. An e2e failure is a blocker, like `test`. A failure because
+the browser isn't installed is SKIP with the install command the target prints, never a pass.
 </step>
 
 <step name="report">

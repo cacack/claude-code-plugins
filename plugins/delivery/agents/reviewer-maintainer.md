@@ -55,6 +55,7 @@ Hunt specifically for:
 - Tests that don't actually assert on the meaningful behavior (e.g., assert function returns non-nil but never check the contents)
 - Test names that don't describe the case under test
 - Test fixtures that are unclear (magic strings/numbers without comments)
+- A changed flow that crosses components or pages with no new or extended e2e spec, when the repo has an e2e suite (`e2e/`, `tests/e2e/`, or a `test-e2e` target) — **medium**: component tests mock the other side and cannot catch how the pieces meet
 - **Assertion falsifiability.** For each test assertion you read, mentally construct a *wrong* implementation that would still pass the assertion. If you can construct one, the assertion is too loose — flag it. Common shapes: `len(got) == N && every element of got is in want` (passes when one expected is missing and one other is duplicated); `result != nil` (passes for any non-nil regardless of contents); count-only assertions on collections whose ordering matters.
 
 **Documentation and conventions:**
