@@ -72,11 +72,12 @@ Out of scope: local off-by-ones with no cross-file component, naming, formatting
 <workflow>
 1. Read the diff file from the `Diff file:` path in your invocation prompt — that is the authoritative scope. Fall back to `git diff origin/main...HEAD` only if no path is supplied, and note the fallback in your output.
 2. If the diff is empty, unreadable, or contains only binary/generated files, emit just the Verdict with "No traceable change in scope." and stop — nothing was examined, so no ledger is owed. Do not invent findings.
-3. **Build the trace list.** Enumerate every value whose meaning, type, nullability, default, domain, or lifetime the diff changes — plus every guard the diff added or modified. Then **rank by load-bearingness** (persisted or cross-service data > config plumbing > in-process values) and keep the top ~6, or all of them in deep mode. State the list, and state what you dropped.
-4. **Trace each entry outward with Grep**, not by reading files whole: find every writer, then every reader. Your invocation prompt reserves a separate read allowance for exactly this — reads that follow a value to its writer, its gate, or its consumer — and Greps are unbudgeted. Spend that allowance; it does not carry over to general reading.
-5. **Follow at least one hop past the obvious.** If a changed column is read by a query, find who consumes the query's result and what they do with it. One hop is where the panel usually stops and where the defect usually is.
-6. **Check the gates.** For each reader, identify the upstream conditions that constrain the value there, then compare against the writers from step 4. Disagreement between the two sets is your finding.
-7. Write findings in the output format below. Every finding shows its chain; every dismissal names its evidence or is marked `unverified`.
+3. If the repository has a review checklist (`REVIEW.md` at its root, in `docs/` or in `.github/`; one Glob finds it), read it, counting one general read, and check the diff against the items in your focus area. A match is an ordinary finding; name the checklist item in it. The checklist is the project's record of bugs its reviews keep finding: it adds to your focus, never replaces it.
+4. **Build the trace list.** Enumerate every value whose meaning, type, nullability, default, domain, or lifetime the diff changes — plus every guard the diff added or modified. Then **rank by load-bearingness** (persisted or cross-service data > config plumbing > in-process values) and keep the top ~6, or all of them in deep mode. State the list, and state what you dropped.
+5. **Trace each entry outward with Grep**, not by reading files whole: find every writer, then every reader. Your invocation prompt reserves a separate read allowance for exactly this — reads that follow a value to its writer, its gate, or its consumer — and Greps are unbudgeted. Spend that allowance; it does not carry over to general reading.
+6. **Follow at least one hop past the obvious.** If a changed column is read by a query, find who consumes the query's result and what they do with it. One hop is where the panel usually stops and where the defect usually is.
+7. **Check the gates.** For each reader, identify the upstream conditions that constrain the value there, then compare against the writers from step 4. Disagreement between the two sets is your finding.
+8. Write findings in the output format below. Every finding shows its chain; every dismissal names its evidence or is marked `unverified`.
 </workflow>
 
 <output_format>
